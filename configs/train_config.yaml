@@ -22,10 +22,11 @@ data:
     pitch_deg_range: [-35.0, 35.0]
     landmark_noise_std: 0.008
     occlusion_dropout_prob: 0.10
+    bone_scale_jitter: 0.08
 
 model:
   # Input feature dimensions:
-  # 33 body (x,y,z,vis) + 21*2 hands (x,y,z) + 468/68 face summary or 52 ARKit teacher + 6 camera metadata
+  # 33 body (x,y,z,vis) + 21*2 hands (x,y,z) + 52 ARKit teacher + 6 camera metadata
   pose_landmarks: 33
   hand_landmarks: 42
   face_arkit_dim: 52
@@ -42,6 +43,7 @@ model:
 
 training:
   epochs: 100
+  warmup_epochs: 5
   batch_size: 64
   learning_rate: 3.0e-4
   weight_decay: 1.0e-4
@@ -64,44 +66,44 @@ datasets:
   open_vrma:
     repo_id: Sanami/open-vrma
     tier: light
-    allow_patterns: ["*.parquet", "*.vrma", "README.md"]
+    allow_patterns: ["**/*.vrma", "catalog.parquet", "README.md"]
   arkit_mediapipe:
     repo_id: myned-ai/audio2face-mediapipe-arkit-teacher
     tier: light
-    allow_patterns: ["*.parquet", "*.json", "README.md"]
+    allow_patterns: ["data/*.parquet", "README.md"]
   fingerspelling_hands:
     repo_id: fhswf/wholebody-pose-estimation-fingerspelling
     tier: light
-    allow_patterns: ["*.parquet", "*.json", "README.md"]
+    allow_patterns: ["annotations/*.json", "README.md"]
   motion_persona:
     repo_id: myshi/MotionPersona
     tier: medium
-    allow_patterns: ["bvh/*", "smpl/*", "*.json", "*.csv", "README.md"]
+    allow_patterns: ["smpl_skeleton/bvh/**", "smpl_skeleton/smpl/**", "manifest.csv", "README.md"]
   interact_body_face:
     repo_id: leohocs/interact
     tier: medium
-    allow_patterns: ["bvhs_retarget/*", "face_arkit/*", "*.py", "README.md"]
+    allow_patterns: ["bvhs_retarget/**", "face_arkit/**", "scripts/**", "README.md"]
   how2sign_holistic:
     repo_id: PSewmuthu/How2Sign_Holistic
     tier: medium
-    allow_patterns: ["*.npy", "*.json", "*.csv", "README.md"]
+    allow_patterns: ["how2sign_holistic_features/**", "README.md"]
   show3d_hands:
     repo_id: facebook/show3d-dataset
     tier: medium
-    allow_patterns: ["hand_pose/v2/**", "dataset_index_train.parquet", "README.md"]
+    allow_patterns: ["hand_pose/v2/**", "*.parquet", "README.md"]
   motion_x_plus:
     repo_id: YuhongZhang/Motion-Xplusplus
     tier: full
-    allow_patterns: ["*.parquet", "*.npy", "*.json", "README.md"]
+    allow_patterns: ["motion/**", "README.md"]
   mixamo_4view:
     repo_id: tanish434/Mixamo-Animations-Characters
     tier: full
-    allow_patterns: ["*.json", "*.csv", "animation_motion_render/**", "README.md"]
+    allow_patterns: ["animation_motion_render/**", "*.json", "*.csv", "README.md"]
   beat2:
     repo_id: haiyangliu0/BEAT2
     tier: full
-    allow_patterns: ["*.parquet", "*.csv", "*.npz", "README.md"]
+    allow_patterns: ["beat_english_v2.0.0/**", "beat_spanish_v2.0.0/**", "README.md"]
   gazegene:
     repo_id: vigil1917/GazeGene
     tier: full
-    allow_patterns: ["*.parquet", "*.json", "README.md"]
+    allow_patterns: ["GazeGene_Faces/**", "README.md"]

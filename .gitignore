@@ -3,16 +3,17 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
+.pytest_cache/
 .venv/
 venv/
 env/
 
-# Data & Checkpoints (heavy files)
-data/
-datasets/
-checkpoints/
-outputs/
-runs/
+# Data & Checkpoints (heavy files, anchored to repo root)
+/data/
+/datasets/
+/checkpoints/
+/outputs/
+/runs/
 *.pt
 *.pth
 *.ckpt
